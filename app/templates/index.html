@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Classy App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <h1>CLASSYHUB COLLECTION.</h1>
+  </head>
+  <body>
+    <nav class="nav">
+      <a href="{{ url_for('main.index') }}">Home</a>
+      <a href="{{ url_for('main.products') }}">Products</a>
+
+      <a href="{{ url_for('main.support') }}">Support</a>
+    </nav>
+
+    <div class="container">
+      <p>Classy Choices, Affordable styles!.</p>
+      <br>
+      <p>Purely Online Store</p>
+      <br>
+      <p>You can reach us on all platforms @CLASSYHUB COLLECTION</p>
+      <br>
+      <p>Contact us on 0700000000</p>
+      <br>
+      <p>Just buy it, occasions will come.</p>
+
+      <hr style="margin: 30px 0; border: 1px solid #e0e0e0;">
+
+      <!-- Login Links -->
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 30px;">
+        <a href="#admin-login" style="text-decoration: none; cursor: pointer;">
+          <div class="dashboard-box" style="text-align: center; padding: 40px 20px;">
+            <div class="box-header">
+              <h2>Admin Login</h2>
+            </div>
+            <div class="box-content">
+              <p style="font-size: 1.1rem; color: #666;">Access admin dashboard</p>
+              <button class="btn btn-primary" style="margin-top: 10px;" onclick="showAdminLogin()">Go to Admin</button>
+            </div>
+          </div>
+        </a>
+
+          
+        </a>
+      </div>
+
+      <!-- Admin Login Modal -->
+      <div id="admin-login" style="display: none; margin-top: 30px;">
+        <div class="dashboard-box">
+          <div class="box-header">
+            <h2>Admin Login</h2>
+          </div>
+          <div class="box-content">
+            <form method="post" action="{{ url_for('main.admin_login') }}" class="login-form">
+              <label>Password<br><input type="password" name="password" placeholder="admin password" required></label>
+              <div><button type="submit" class="btn btn-primary">Login as Admin</button></div>
+              <div style="margin-top: 10px;"><a href="#" onclick="hideAdminLogin(); return false;" class="btn btn-secondary" style="display: inline-block; padding: 10px 20px; text-decoration: none;">Cancel</a></div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- Customer Login Modal -->
+      <div id="customer-login" style="display: none; margin-top: 30px;">
+        <div class="dashboard-box">
+          <div class="box-header">
+            <h2>Customer Login</h2>
+          </div>
+          <div class="box-content">
+            <form method="post" action="{{ url_for('main.customer_login') }}" class="login-form">
+              <label>Email<br><input type="email" name="email" placeholder="your@email.com" required></label>
+              <div><button type="submit" class="btn btn-primary">Login as Customer</button></div>
+              <div style="margin-top: 10px;"><a href="#" onclick="hideCustomerLogin(); return false;" class="btn btn-secondary" style="display: inline-block; padding: 10px 20px; text-decoration: none;">Cancel</a></div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <script>
+        function showAdminLogin() {
+          document.getElementById('admin-login').style.display = 'block';
+          document.getElementById('admin-login').scrollIntoView({ behavior: 'smooth' });
+        }
+        function hideAdminLogin() {
+          document.getElementById('admin-login').style.display = 'none';
+        }
+        function showCustomerLogin() {
+          document.getElementById('customer-login').style.display = 'block';
+          document.getElementById('customer-login').scrollIntoView({ behavior: 'smooth' });
+        }
+        function hideCustomerLogin() {
+          document.getElementById('customer-login').style.display = 'none';
+        }
+      </script>
+    </div>
+  </body>
+</html>

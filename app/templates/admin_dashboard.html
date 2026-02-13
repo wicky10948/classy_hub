@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav class="nav">
+        <a href="{{ url_for('main.index') }}">Home</a>
+        <a href="{{ url_for('main.products') }}">Products</a>
+        <a href="{{ url_for('main.support') }}">Support</a>
+        <a href="{{ url_for('main.admin_support') }}" style="color:#28a745; font-weight: 600;">Admin Support</a>
+    </nav>
+
+    <div class="container">
+        <h1>Admin Dashboard</h1>
+
+        <!-- Box 1: Admin Upload -->
+        <div class="dashboard-box">
+            <div class="box-header">
+                <h2>Upload Items</h2>
+            </div>
+            <div class="box-content">
+                <form method="post" enctype="multipart/form-data" class="upload-form">
+                    <label>Title<br><input type="text" name="title" placeholder="Item title" required></label>
+                    <label>Price<br><input type="text" name="price" placeholder="$19.99" required></label>
+                    <label>File (image or video)<br><input type="file" name="file" accept="image/*,video/*" required></label>
+                    <div><button type="submit" class="btn btn-primary">Upload Item</button></div>
+                </form>
+                <form method="get" action="{{ url_for('main.admin_logout') }}" style="margin-top:10px;">
+                    <button type="submit" class="btn btn-secondary">Logout</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Box 2: Gallery Display -->
+        <div class="dashboard-box">
+            <div class="box-header">
+                <h2>All Items</h2>
+            </div>
+            <div class="box-content">
+                {% if items %}
+                <div class="gallery">
+                    {% for it in items %}
+                        {% set url = url_for('static', filename=it.filename) %}
+                        <div class="media-item">
+                            {% if it.filename.endswith('.mp4') or it.filename.endswith('.webm') or it.filename.endswith('.ogg') %}
+                                <video controls>
+                                    <source src="{{ url }}" type="video/mp4">
+                                    Your browser does not support the video tag.
+                                </video>
+                            {% else %}
+                                <img src="{{ url }}" alt="{{ it.title }}">
+                            {% endif %}
+                            <div class="price-badge">{{ it.price }}</div>
+                            <div class="media-title">{{ it.title }}</div>
+                            <div class="media-meta">By: {{ it.get('uploaded_by', 'admin') }}</div>
+                            <form method="post" action="{{ url_for('main.admin_delete') }}" onsubmit="return confirm('Delete this item?');">
+                                <input type="hidden" name="filename" value="{{ it.filename }}">
+                                <button type="submit" class="delete-btn">Delete</button>
+                            </form>
+                        </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <p style="text-align:center; color:#999;">No items yet.</p>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Box 3: Statistics -->
+        <div class="dashboard-box">
+            <div class="box-header">
+                <h2>Statistics</h2>
+            </div>
+            <div class="box-content">
+                <div class="stats">
+                    <div class="stat-item">
+                        <span class="stat-label">Total Items:</span>
+                        <span class="stat-value">{{ items|length }}</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Status:</span>
+                        <span class="stat-value">Admin</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

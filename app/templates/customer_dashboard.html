@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav class="nav">
+        <a href="{{ url_for('main.index') }}">Home</a>
+        <a href="{{ url_for('main.products') }}">Products</a>
+        <a href="{{ url_for('main.support') }}">Support</a>
+    </nav>
+
+    <div class="container">
+        <h1>Customer Dashboard</h1>
+
+        <!-- Welcome Box -->
+        <div class="dashboard-box">
+            <div class="box-header">
+                <h2>Welcome to Our Store</h2>
+            </div>
+            <div class="box-content">
+                <p style="font-size:0.95rem; color:#333; margin-bottom:15px;">Logged in as: <strong>{{ session.get('customer_email') }}</strong></p>
+                <p style="color:#666; margin-bottom:20px;">Browse our featured products below, visit our Products page for more, or contact us via Support.</p>
+                <form method="get" action="{{ url_for('main.customer_logout') }}">
+                    <button type="submit" class="btn btn-secondary">Logout</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Featured Products -->
+        <div class="dashboard-box">
+            <div class="box-header">
+                <h2>Featured Products</h2>
+            </div>
+            <div class="box-content">
+                {% if items %}
+                <div class="gallery">
+                    {% for it in items %}
+                        {% set url = url_for('static', filename=it.filename) %}
+                        <div class="media-item">
+                            {% if it.filename.endswith('.mp4') or it.filename.endswith('.webm') or it.filename.endswith('.ogg') %}
+                                <video controls>
+                                    <source src="{{ url }}" type="video/mp4">
+                                    Your browser does not support the video tag.
+                                </video>
+                            {% else %}
+                                <img src="{{ url }}" alt="{{ it.title }}">
+                            {% endif %}
+                            <div class="price-badge">{{ it.price }}</div>
+                            <div class="media-title">{{ it.title }}</div>
+                        </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <p style="text-align:center; color:#999;">No featured products yet.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</body>
+</html>

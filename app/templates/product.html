@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+<body>
+        <nav class="nav">
+            <a href="{{ url_for('main.index') }}">Home</a>
+            <a href="{{ url_for('main.products') }}">Products</a>
+            <a href="{{ url_for('main.support') }}">Support</a>
+            {% if session.get('is_admin') %}
+            <a href="{{ url_for('main.admin_support') }}" style="color:#28a745;">Admin Support</a>
+            {% endif %}
+        </nav>
+
+        <div class="container">
+            <h1>Product Dashboard</h1>
+
+            <!-- Box 1: Admin Section -->
+            <div class="dashboard-box">
+                <div class="box-header">
+                                     <!-- Box 1b: Customer Section -->
+            <div class="dashboard-box">
+                <div class="box-header">
+                    <h2>{% if session.get('is_customer') %}Customer Upload{% else %}Customer Login{% endif %}</h2>
+                </div>
+                <div class="box-content">
+                    {% if session.get('is_customer') %}
+                    <p style="font-size:0.9rem; color:#666; margin-bottom:12px;">Logged in as: <strong>{{ session.get('customer_email') }}</strong></p>
+                    </div>
+                    <form method="get" action="{{ url_for('main.customer_logout') }}" style="margin-top:10px;">
+                        <button type="submit" class="btn btn-secondary">Logout Customer</button>
+                    </form>
+                    {% else %}
+                    <form method="post" action="{{ url_for('main.customer_login') }}" class="login-form">
+                        <label>Email<br><input type="email" name="email" placeholder="your@email.com" required></label>
+                        <div><button type="submit" class="btn btn-primary">Customer Login</button></div>
+                    </form>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Box 2: Gallery Display -->
+            <div class="dashboard-box">
+                <div class="box-header">
+                    <h2>Product Gallery</h2>
+                </div>
+                <div class="box-content">
+                    {% if items %}
+                    <div class="gallery">
+                        {% for it in items %}
+                            {% set url = url_for('static', filename=it.filename) %}
+                            <div class="media-item">
+                                {% if it.filename.endswith('.mp4') or it.filename.endswith('.webm') or it.filename.endswith('.ogg') %}
+                                    <video controls>
+                                        <source src="{{ url }}" type="video/mp4">
+                                        Your browser does not support the video tag.
+                                    </video>
+                                {% else %}
+                                    <img src="{{ url }}" alt="{{ it.title }}">
+                                {% endif %}
+                                <div class="price-badge">{{ it.price }}</div>
+                                <div class="media-title">{{ it.title }}</div>
+                                <div class="media-meta">Uploaded by: {{ it.get('uploaded_by', 'admin') }}</div>
+                                {% if session.get('is_admin') %}
+                                <form method="post" action="{{ url_for('main.admin_delete') }}" onsubmit="return confirm('Delete this item?');">
+                                    <input type="hidden" name="filename" value="{{ it.filename }}">
+                                    <button type="submit" class="delete-btn">Delete</button>
+                                </form>
+                                {% endif %}
+                            </div>
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    <p style="text-align:center; color:#999;">No items uploaded yet.</p>
+                    {% endif %}
+                </div>
+            </div>
+
+          
+          
+       </body>
+</html>

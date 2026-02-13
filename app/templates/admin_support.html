@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Admin Support</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+  <body>
+    <nav class="nav">
+      <a href="{{ url_for('main.index') }}">Home</a>
+      <a href="{{ url_for('main.products') }}">Products</a>
+      <a href="{{ url_for('main.support') }}">Support</a>
+    </nav>
+
+    <div class="container">
+      <h1>Admin - Support Messages</h1>
+      
+      {% if not session.get('is_admin') %}
+      <div class="dashboard-box">
+        <div class="box-header">
+          <h2>Access Denied</h2>
+        </div>
+        <div class="box-content">
+          <p style="color: #dc3545; font-weight: 600;">You must be logged in as admin to view support messages.</p>
+          <a href="{{ url_for('main.products') }}" class="btn btn-primary">Back to Products</a>
+        </div>
+      </div>
+      {% else %}
+      
+      <div class="dashboard-box">
+        <div class="box-header">
+          <h2>Support Messages ({{ messages|length }})</h2>
+        </div>
+        <div class="box-content">
+          {% if messages %}
+          <div class="messages-list">
+            {% for msg in messages %}
+            <div class="message-item">
+              <div class="message-header">
+                <strong>{{ msg.name }}</strong> <span class="message-email">&lt;{{ msg.email }}&gt;</span>
+                <span class="message-time">{{ msg.timestamp }}</span>
+              </div>
+              <div class="message-subject">Subject: {{ msg.subject }}</div>
+              <div class="message-body">{{ msg.message }}</div>
+              <form method="post" action="{{ url_for('main.admin_delete_message') }}" style="display:inline;">
+                <input type="hidden" name="msg_id" value="{{ loop.index0 }}">
+                <button type="submit" class="btn btn-sm btn-delete" onclick="return confirm('Delete this message?');">Delete</button>
+              </form>
+            </div>
+            {% endfor %}
+          </div>
+          {% else %}
+          <p style="text-align:center; color:#999;">No support messages yet.</p>
+          {% endif %}
+        </div>
+      </div>
+      {% endif %}
+    </div>
+  </body>
+</html>
